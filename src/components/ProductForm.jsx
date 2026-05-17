@@ -11,7 +11,7 @@ function ProductForm(){
         async function handleSubmit(e){
             e.preventDefault()
 
-            }
+            
             try{
                 await addProduct(newProduct)
 
