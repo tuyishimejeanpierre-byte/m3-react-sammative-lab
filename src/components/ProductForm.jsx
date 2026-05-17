@@ -1,28 +1,53 @@
-import { useState } from "react";
-import { addProduct } from "../services/API";
+import { useState, useEffect } from "react";
+import { addProduct, updateProduct} from "../services/API";
 
-function ProductForm(){
+function ProductForm({editingProduct, setEditingProduct}){
     const[name, setName] = useState("")
      const[description, setDescription] = useState("")
       const[origi, setOrigin] = useState("")
        const[price, setPrice] = useState("")
         const[image, setImage] = useState("")
 
+        useEffect(() =>{
+            if(editingProduct){
+                setName(editingProduct.name)
+                setDescription(editingProduct.description)
+                setOrigin(editingProduct.origin)
+                setPrice(editingProduct.price)
+                setImage(editingProduct.image)
+            }
+
+        },[editingProduct])
+
         async function handleSubmit(e){
             e.preventDefault()
 
-            
+            const productData = {
+                name,
+                description,
+                origin,
+                price,
+                image,
+            }
             try{
-                await addProduct(newProduct)
+                if(editingProduct){
+                await updateProduct(editingProduct.id, productData)
 
-                setName("")
+               
+
+                alert("Product updated Successfully")
+                setEditingProduct(null)
+            }else{
+                await addProduct(productData)
+
+                alert("Product Added Successfully")
+            } 
+             setName("")
                 setDescription("")
                 setOrigin("")
                 setPrice("")
                 setImage("")
-
-                alert("Product added Successfully")
-            }catch(error){
+        } catch(error){
 console.error(error)
             }
         }

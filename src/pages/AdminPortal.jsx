@@ -5,6 +5,7 @@ import { getProducts, deleteProduct } from "../services/API"
  
  function AdminPortal(){
     const[products, setProducts] = useState([])
+    const [editingProduct, setEditingProduct] = useState(null)
 
     useEffect(() =>{
         async function loadProducts() {
@@ -32,7 +33,10 @@ console.error(error)
         <div>
             <h1>Admin Portal</h1> 
 
-            <ProductForm/>
+            <ProductForm 
+            editingProduct={editingProduct}
+            setEditingProduct={setEditingProduct}
+            />
 
             <h2>Manage Products</h2>
             {products.map((product) =>(
@@ -40,6 +44,7 @@ console.error(error)
                     <h3>{product.name}</h3>
 
                     <button onClick = {() => handleDelete(product.id)}>Delete</button>
+                    <button onClick={() => setEditingProduct(product)}> Edit</button>
                     </div>
 
             ))}
