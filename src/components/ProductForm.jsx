@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { addProduct } from "../services/API";
 
 function ProductForm(){
     const[name, setName] = useState("")
@@ -7,17 +8,23 @@ function ProductForm(){
        const[price, setPrice] = useState("")
         const[image, setImage] = useState("")
 
-        function handleSubmit(e){
+        async function handleSubmit(e){
             e.preventDefault()
 
-            const newProduct = {
-                name,
-                description,
-                origin,
-                price,
-                image,
             }
-            console.log(newProduct)
+            try{
+                await addProduct(newProduct)
+
+                setName("")
+                setDescription("")
+                setOrigin("")
+                setPrice("")
+                setImage("")
+
+                alert("Product added Successfully")
+            }catch(error){
+console.error(error)
+            }
         }
     return(
     
