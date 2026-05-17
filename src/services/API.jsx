@@ -30,3 +30,17 @@ export async function deleteProduct(id) {
         throw new error("Failed to delete product")
     }
 }
+export async function updatedProduct(id, updatedProduct){
+    const response = await fetch (`${BASE_URL}/${id}`, {
+        method:"PATCH",
+         headers:{
+            "Content-Type": "application/json",
+        },
+        body: JSON.stringify(updatedProduct),
+    })
+    if(!response.ok){
+        throw new error("Failed to update product")
+    }
+    return response.json()
+    
+}
