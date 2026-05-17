@@ -1,0 +1,60 @@
+{
+ "store_info": [
+    {
+      "id": 1,
+      "name": "Coffee R Us",
+      "description": "The go to store for coffee",
+      "phone_number": "555-5555"
+    }
+   ],
+  "Products": [
+    {
+      "id": 1,
+      "description": "Medium Roast, nutty flavor",
+      "name": "Vanilla bean",
+      "origin": "Columbia",
+      "price": 10.00,
+      "image":"https://delightfulemade.com/wp-content/uploads/2016/07/Vanilla-Iced-Coffee-DelightfulEMade-hz1.png"
+    },
+    {
+      "id": 2,
+      "description": "Dark Roast, Rich flavor",
+      "name": "House Blend",
+      "origin": "Vietnam",
+      "price": 12.00,
+      "image":"https://macknade.com/cdn/shop/files/Macknade-No.1Coffee_800x_08b40449-ba83-4f17-8ac4-6e7efab8f194.png?v=1765978900"
+    },
+    {
+      "id": 3,
+      "description": "Rich espresso, topped with steam milk",
+      "name": "cappuccino",
+      "origin": "Italy",
+      "price": 6.00,
+      "image":"https://www.nescafe.com/nz/sites/default/files/2023-09/NESCAF%C3%89%20Cappuccino.jpg"
+    },
+    {
+      "id": 4,
+      "description": "Espresso diluted with hot water",
+      "name": "Americano",
+      "origin": "United States",
+      "price": 8.00,
+      "image":"https://food-images.files.bbci.co.uk/food/recipes/the_perfect_mocha_coffee_29100_16x9.jpg"
+    },
+    {
+      "id": 5,
+      "description": "Chocolate flavored,blended with milk",
+      "name": "Mocha",
+      "origin": "Yemen",
+      "price": 12.00,
+      "image":"https://images.immediate.co.uk/production/volatile/sites/2/2021/11/Mocha-1fc71f7.png?quality=90&webp=true&resize=1200,1090"
+    },
+    {
+      "id": 6,
+      "description": "Slow-steepe coffe, smooth refereshing taste",
+      "name": "Cold Brew",
+      "origin": "japan",
+      "price": 9.00,
+      "image":"https://lifesimplified.gorenje.com/wp-content/uploads/2024/06/gorenje-blog-refreshing_cold_brew_coffee.jpg"
+    }
+   ]
+}
