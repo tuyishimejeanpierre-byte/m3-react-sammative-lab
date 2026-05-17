@@ -1,7 +1,11 @@
-function AdminPortal(){
+ import ProductForm from "../components/ProductForm"
+ 
+ function AdminPortal(){
     return(
         <div>
-            <h1>Admin Portal</h1>
+            <h1>Admin Portal</h1> 
+
+            <ProductForm/>
         </div>
     )
 }
