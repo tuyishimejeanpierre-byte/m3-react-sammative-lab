@@ -4,7 +4,7 @@ export async function getProducts(){
     const response = await fetch(BASE_URL);
 
     if(!response.ok){
-throw new Error("failed to fetch products")
+throw new error("failed to fetch products")
     }
     return response.json()
 }
