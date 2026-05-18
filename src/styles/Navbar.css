@@ -11,6 +11,12 @@ nav {
   top: 0;
 
   z-index: 1000;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+}
+
+.logo h2 {
+    color: #f5f1ea;
+    font-size: 1.8rem;
 }
 
 nav h2 {
@@ -26,9 +32,30 @@ nav h2 {
 .nav-links a {
   color: white;
   font-weight: 500;
+  position: relative;
   transition: 0.3s ease;
 }
 
 .nav-links a:hover {
   color: #d7ccc8;
+}
+
+.nav-links a.active {
+color: #ffcc80;
+}
+.nav-links a::after {
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+  bottom: -6px;
+
+  width: 0%;
+
+  height: 2px;
+
+  background-color: #ffcc80;
+
+  transition: width 0.3s ease;
 }
