@@ -2,22 +2,13 @@ import { useEffect, useState } from "react"
 
 import ProductForm from "../components/ProductForm"
 import { getProducts, deleteProduct } from "../services/API"
+import useProducts from "../context/useProducts"
+import "../styles/AdminPortal.css"
  
  function AdminPortal(){
-    const[products, setProducts] = useState([])
+    const {products, setProducts}= useProducts()
     const [editingProduct, setEditingProduct] = useState(null)
 
-    useEffect(() =>{
-        async function loadProducts() {
-            try{
-                const data = await getProducts()
-                setProducts(data)
-            }catch(error){
-console.error(error)
-            }
-        }
-        loadProducts()
-    }, [])
 
     async function handleDelete(id) {
         try{
@@ -30,24 +21,30 @@ console.error(error)
         }
     }
     return(
-        <div>
+        <div className="admin-page">
             <h1>Admin Portal</h1> 
 
+<div className="admin-form">
             <ProductForm 
             editingProduct={editingProduct}
             setEditingProduct={setEditingProduct}
             />
+            </div>
 
+<div className="manage-products">
             <h2>Manage Products</h2>
             {products.map((product) =>(
-                <div key={product.id}>
+                <div key={product.id} className="admin-product-card">
                     <h3>{product.name}</h3>
 
-                    <button onClick = {() => handleDelete(product.id)}>Delete</button>
-                    <button onClick={() => setEditingProduct(product)}> Edit</button>
+<div className="admin-actions">
+                    <button className="delete-btn" onClick = {() => handleDelete(product.id)}>Delete</button>
+                    <button className="edit-btn" onClick={() => setEditingProduct(product)}> Edit</button>
+                    </div>
                     </div>
 
             ))}
+        </div>
         </div>
     )
 }

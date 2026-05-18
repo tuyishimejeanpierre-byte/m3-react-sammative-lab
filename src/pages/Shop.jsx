@@ -2,32 +2,28 @@ import { useEffect, useState } from "react"
 import ProductCard from "../components/ProductCard"
 import { getProducts } from "../services/API"
 import SearchBar from "../components/SearchBar"
+import useProducts from "../context/useProducts"
+import "../styles/Shop.css"
 
 function Shop(){
-    const[products, setProducts] = useState([])
+    const {products} = useProducts()
     const[searchTerm, setSearchTerm]=useState("")
 
-    useEffect(() => {
-async function loadProducts(){
-    try {
-        const data = await getProducts()
-        setProducts(data)
-    }catch(error){
-console.error(error)
-    }
-}
-loadProducts()
-    },[])
+   
 
     const filteredProducts = products.filter((product) =>
     product.name.toLowerCase().includes(searchTerm.toLocaleLowerCase())
 )
     return(
-        <div>
+        <div className="shop-page">
             <h1>Shop products</h1>
+
+            <div className="search-container">
             <SearchBar
             searchTerm={searchTerm}
             setSearchTerm={setSearchTerm}/>
+            </div>
+            
             <div className="products-grid">
                 {filteredProducts.map((product) => (
                     <ProductCard  key={product.id}
