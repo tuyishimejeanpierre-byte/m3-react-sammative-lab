@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react"
+import { useState } from "react"
 import ProductCard from "../components/ProductCard"
 import { getProducts } from "../services/API"
 import SearchBar from "../components/SearchBar"

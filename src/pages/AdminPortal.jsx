@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react"
+import {  useState } from "react"
 
 import ProductForm from "../components/ProductForm"
 import { getProducts, deleteProduct } from "../services/API"
